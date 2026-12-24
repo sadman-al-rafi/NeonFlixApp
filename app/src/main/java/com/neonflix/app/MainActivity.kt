@@ -11,6 +11,7 @@ import android.webkit.CookieManager
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
@@ -47,6 +48,8 @@ class MainActivity : AppCompatActivity() {
     private var errorState: ErrorState = ErrorState.NONE
     private var websiteThemeColor: Int = Color.BLACK
     private var websiteIsDark: Boolean = true
+    @Volatile
+    private var splashReady = false
 
     private enum class ErrorState {
         NONE,
@@ -75,6 +78,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        installSplashScreen().setKeepOnScreenCondition { !splashReady }
         super.onCreate(savedInstanceState)
         NeonFlixTheme.enableEdgeToEdge(this)
         binding = ActivityMainBinding.inflate(layoutInflater)
@@ -210,6 +214,7 @@ class MainActivity : AppCompatActivity() {
         LocalProxyManager.start { result ->
             if (!proxyRequested || isFinishing || isDestroyed) return@start
             result.onSuccess {
+                markContentReady()
                 hideErrorScreens()
                 if (lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) {
                     resumeWebView()
@@ -227,6 +232,10 @@ class MainActivity : AppCompatActivity() {
     private fun loadWebsite() {
         hasLoadedWebsite = true
         binding.webView.loadUrl(pendingUrl)
+    }
+
+    private fun markContentReady() {
+        splashReady = true
     }
 
     private fun onRetryClicked() {
@@ -265,6 +274,7 @@ class MainActivity : AppCompatActivity() {
         if (fullscreenActive) webChromeHandler.exitFullscreen()
         pendingUrl = currentWebsiteUrl()
         pauseWebView()
+        markContentReady()
         binding.swipeRefresh.isRefreshing = false
         errorState = ErrorState.OFFLINE
         applyNativeErrorTheme()
@@ -276,6 +286,7 @@ class MainActivity : AppCompatActivity() {
         if (fullscreenActive) webChromeHandler.exitFullscreen()
         pendingUrl = currentWebsiteUrl()
         pauseWebView()
+        markContentReady()
         binding.swipeRefresh.isRefreshing = false
         errorState = if (proxyError) ErrorState.PROXY else ErrorState.CONNECTION
         applyNativeErrorTheme()

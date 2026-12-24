@@ -6,4 +6,5 @@
     <color name="neonflix_blue_pressed">#2447CC</color>
     <color name="neonflix_text_primary">#F5F7FB</color>
     <color name="neonflix_text_secondary">#A7B0C0</color>
+    <color name="neonflix_icon_background">#000000</color>
 </resources>
