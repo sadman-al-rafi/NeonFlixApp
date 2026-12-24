@@ -39,7 +39,7 @@ class WebViewClientHandler(
         request: WebResourceRequest,
         error: WebResourceError
     ) {
-        if (request.isForMainFrame && error.errorCode != ERROR_CANCELED) {
+        if (request.isForMainFrame) {
             onMainFrameError(request.url.toString(), error.errorCode)
         }
     }
