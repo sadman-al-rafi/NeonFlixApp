@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">NeonFlix</string>
+
+    <string name="no_internet_heading">No Internet Connection</string>
+    <string name="no_internet_message">Please check your internet connection and try again.</string>
+
+    <string name="unable_to_connect_heading">Unable to Connect</string>
+    <string name="unable_to_connect_message">NeonFlix could not be reached. Please try again.</string>
+
+    <string name="proxy_unavailable_heading">Filtering Proxy Unavailable</string>
+    <string name="proxy_unavailable_message">NeonFlix could not start its local ad-filtering proxy. Please update Android System WebView and try again.</string>
+
+    <string name="retry">Retry</string>
+</resources>

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <style name="Theme.NeonFlix" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/neonflix_blue</item>
+        <item name="colorOnPrimary">@android:color/white</item>
+        <item name="colorPrimaryContainer">@color/neonflix_blue</item>
+        <item name="colorOnPrimaryContainer">@android:color/white</item>
+        <item name="colorSecondary">@color/neonflix_blue</item>
+        <item name="colorOnSecondary">@android:color/white</item>
+        <item name="colorSurface">@color/neonflix_surface</item>
+        <item name="colorOnSurface">@color/neonflix_text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/neonflix_text_secondary</item>
+        <item name="android:colorBackground">@color/neonflix_background</item>
+        <item name="android:windowBackground">@color/neonflix_background</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:navigationBarColor">@android:color/transparent</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">false</item>
+    </style>
+
+</resources>
