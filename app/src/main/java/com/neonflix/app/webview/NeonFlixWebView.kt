@@ -3,6 +3,7 @@ package com.neonflix.app.webview
 import android.annotation.SuppressLint
 import android.content.Context
 import android.util.AttributeSet
+import android.view.MotionEvent
 import android.webkit.CookieManager
 import android.webkit.WebSettings
 import android.webkit.WebView
@@ -13,11 +14,12 @@ import android.webkit.WebView
 class NeonFlixWebView @JvmOverloads constructor(
     context: Context,
     attrs: AttributeSet? = null,
-    defStyleAttr: Int = 0
+    defStyleAttr: Int = android.R.attr.webViewStyle
 ) : WebView(context, attrs, defStyleAttr) {
 
     init {
         configure()
+        configureFocus()
     }
 
     @SuppressLint("SetJavaScriptEnabled")
@@ -46,5 +48,17 @@ class NeonFlixWebView @JvmOverloads constructor(
             setAcceptCookie(true)
             setAcceptThirdPartyCookies(this@NeonFlixWebView, true)
         }
+    }
+
+    private fun configureFocus() {
+        isFocusable = true
+        isFocusableInTouchMode = true
+    }
+
+    override fun onTouchEvent(event: MotionEvent): Boolean {
+        if (event.actionMasked == MotionEvent.ACTION_DOWN && !hasFocus()) {
+            requestFocus()
+        }
+        return super.onTouchEvent(event)
     }
 }
