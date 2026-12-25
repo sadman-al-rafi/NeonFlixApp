@@ -32,9 +32,11 @@ class NeonFlixWebView @JvmOverloads constructor(
             loadWithOverviewMode = true
             cacheMode = WebSettings.LOAD_DEFAULT
 
-            // New-window requests are captured by WebChromeHandler and kept in this WebView.
+            // Keep multiple-window support enabled so WebView reports popup requests
+            // through WebChromeHandler, where they are blocked rather than opened
+            // in the current WebView.
             setSupportMultipleWindows(true)
-            javaScriptCanOpenWindowsAutomatically = true
+            javaScriptCanOpenWindowsAutomatically = false
 
             // Required for legitimate embedded media providers.
             mediaPlaybackRequiresUserGesture = false

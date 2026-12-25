@@ -186,7 +186,6 @@ class MainActivity : AppCompatActivity() {
             onSyncTheme = { view -> websiteThemeBridge.sync(view) }
         )
         webChromeHandler = WebChromeHandler(
-            navigationPolicy = navigationPolicy,
             onShowFullscreen = { view -> enterFullscreen(view) },
             onHideFullscreen = { exitFullscreen() }
         )
